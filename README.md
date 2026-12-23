@@ -32,20 +32,6 @@ Our goal is to let a lightweight refiner start working while the generator is st
 
 Both modes cache past features across calls. Even within a chunk, each output depends only on the current and earlier latent frames.
 
-## Performance
-
-We benchmarked the guitar clip at **672×384 → 1344×768** on one Ascend 910B3 with BF16 autocast. Both streaming modes produced identical output latents on this clip.
-
-| Upsampler | Video FPS | Peak memory |
-| --- | ---: | ---: |
-| LBH 3D · full clip | 287.1 | 4.21 GiB |
-| Ours · 1 latent frame | 130.6 | **1.37 GiB** |
-| Ours · up to 5 latent frames | **306.4** | 1.52 GiB |
-
-We divide 345 video frames (102 latent frames) by the median upsampling time over three runs after warm-up. Timing excludes VAE encoding, decoding, and file I/O. Peak device memory includes the model, input, intermediate tensors, and output, measured with each model loaded separately.
-
-*The demo and measurements use an earlier checkpoint of the same architecture.*
-
 ## Download from Hugging Face
 
 Download the model configuration and weights together with the [Hugging Face CLI](https://huggingface.co/docs/huggingface_hub/guides/cli).
