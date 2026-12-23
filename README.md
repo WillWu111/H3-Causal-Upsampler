@@ -50,24 +50,12 @@ Download the model configuration and weights together with the [Hugging Face CLI
 hf download yunfengWu/H3_Causal_Upsampler config.json model.safetensors --local-dir ./h3-2x
 ```
 
-## Optional VAE tile fix for Diffusers
-
-If you see rectangular seams where four decode tiles meet, try [`decode_with_tile_fix`](h3_causal/vae.py) with Diffusers' `AutoencoderKLMiniMaxH3`. It blends all four tiles at the intersection. The fix applies only to that decode call. The upsampler, encoder, and ComfyUI node keep their existing behavior.
-
-Replace `vae.decode(z)` in your video pipeline with the call below. Use the same device and precision settings as usual.
-
-```python
-from h3_causal.vae import decode_with_tile_fix
-
-video = decode_with_tile_fix(vae, z).sample
-```
-
-Pass a complete, **denormalized** video latent sequence in `z`. The streaming chunk size applies to the upsampler only.
-
 <details>
-<summary>Starting from normalized upsampler output?</summary>
+<summary>Decoding with Diffusers (optional)</summary>
 
-With `upscaled` on the VAE device, undo per-channel normalization once before decoding.
+With Diffusers’ `AutoencoderKLMiniMaxH3`, [`decode_with_tile_fix`](h3_causal/vae.py) can soften seams where four tiles meet. It affects only the current decode call and leaves the ComfyUI node unchanged.
+
+If you already have the complete latent sequence `z` for `vae.decode(z)`, skip to the second snippet. Otherwise, denormalize the full `upscaled` sequence once on the VAE device.
 
 ```python
 import torch
@@ -77,9 +65,17 @@ std = torch.as_tensor(vae.config.latents_std, device=upscaled.device).view(1, -1
 z = (upscaled.float() * std + mean).to(vae.dtype)
 ```
 
-</details>
+Use your usual device and precision settings for decoding.
+
+```python
+from h3_causal.vae import decode_with_tile_fix
+
+video = decode_with_tile_fix(vae, z).sample
+```
 
 With tiling disabled, the helper calls the original decoder directly. Fine grid artifacts can still occur within individual tiles. Tested with Diffusers 0.43.0.
+
+</details>
 
 ## Citation
 
