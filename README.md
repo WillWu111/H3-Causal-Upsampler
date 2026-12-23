@@ -45,3 +45,23 @@ We benchmarked the guitar clip at **672×384 → 1344×768** on one Ascend 910B3
 We divide 345 video frames (102 latent frames) by the median upsampling time over three runs after warm-up. Timing excludes VAE encoding, decoding, and file I/O. Peak device memory includes the model, input, intermediate tensors, and output, measured with each model loaded separately.
 
 *The demo and measurements use an earlier checkpoint of the same architecture.*
+
+## Download from Hugging Face
+
+Download the model configuration and weights together with the [Hugging Face CLI](https://huggingface.co/docs/huggingface_hub/guides/cli).
+
+```bash
+hf download yunfengWu/H3_Causal_Upsampler config.json model.safetensors --local-dir ./h3-2x
+```
+
+## Citation
+
+```bibtex
+@misc{wu2026h3causalupsampler,
+  title        = {{H3-Causal-Upsampler}},
+  author       = {Wu, Yunfeng},
+  year         = {2026},
+  howpublished = {GitHub repository},
+  url          = {https://github.com/WillWu111/H3-Causal-Upsampler}
+}
+```
