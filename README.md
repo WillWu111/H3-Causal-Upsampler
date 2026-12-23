@@ -1,16 +1,13 @@
 <h1 align="center">H3-Causal-Upsampler</h1>
 
 <p align="center">
-  <a href="https://huggingface.co/yunfengWu/H3_Causal_Upsampler"><strong>Hugging Face</strong></a> &nbsp;·&nbsp;
-  <a href="https://www.modelscope.cn/models/WillWu111/H3_Causal_Upsampler"><strong>ModelScope</strong></a> &nbsp;·&nbsp;
-  <a href="https://raw.githubusercontent.com/WillWu111/H3-Causal-Upsampler/main/assets/raccoons.mp4"><strong>Full video ↗</strong></a>
+  <a href="https://huggingface.co/yunfengWu/H3_Causal_Upsampler"><img src="https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fhuggingface.co%2Fapi%2Fmodels%2FyunfengWu%2FH3_Causal_Upsampler%3Fexpand%3DdownloadsAllTime&amp;query=%24.downloadsAllTime&amp;label=Hugging%20Face&amp;color=FFD21E&amp;suffix=%20downloads&amp;logo=huggingface&amp;logoColor=FFD21E" alt="Hugging Face downloads"></a>
+  <a href="https://www.modelscope.cn/models/WillWu111/H3_Causal_Upsampler"><img src="https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fmodelscope.cn%2Fapi%2Fv1%2Fmodels%2FWillWu111%2FH3_Causal_Upsampler&amp;query=%24.Data.Downloads&amp;label=ModelScope&amp;color=6544FF&amp;suffix=%20downloads" alt="ModelScope downloads"></a>
 </p>
 
 A **plug-and-play generative upsampler** for streaming MiniMax H3 video. It doubles the width and height of each incoming latent frame and adds fine detail, leaving less work for the refiner.
 
-<p align="center">
-  <a href="https://raw.githubusercontent.com/WillWu111/H3-Causal-Upsampler/main/assets/raccoons.mp4"><img src="assets/raccoons.gif" width="660" alt="Two raccoon clips comparing LBH, H3-Causal-Upsampler, bicubic interpolation and LTX"></a>
-</p>
+<img src="assets/raccoons-2x.gif" width="100%" alt="Two raccoon clips comparing LBH, H3-Causal-Upsampler, bicubic interpolation and LTX">
 
 ### Detail comparisons
 
