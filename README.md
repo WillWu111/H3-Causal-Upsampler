@@ -1,18 +1,18 @@
 # H3-Causal-Upsampler
 
-## Purpose
-
-H3-Causal-Upsampler is a **plug-and-play generative upsampler** for **streaming video generation** with MiniMax H3 latents.
-
-1. **Generate at low resolution** — Feed normalized latents from your existing H3-based video generator directly into the upsampler as they arrive.
-2. **Upsample and generate detail on the fly** — The model doubles the width and height of each latent frame and synthesizes fine textures using only the current frame and past context.
-3. **Finish with a lightweight refiner** — In our experiments, the more detail the upsampler generated, the less the refiner had to reconstruct. Even a very small model was often enough to complete the super-resolution step.
-
-Working directly in latent space skips the `decode → pixel upscale → encode` round trip. The refiner can start while the generator is still producing the video.
+H3-Causal-Upsampler is a **plug-and-play generative upsampler** for streaming video models that use MiniMax H3 latents. It doubles the spatial resolution of each incoming latent frame and adds fine detail, leaving less work for the downstream refiner.
 
 [![Four-way comparison of two raccoons playing guitar and trumpet](assets/raccoons.gif)](https://raw.githubusercontent.com/WillWu111/H3-Causal-Upsampler/main/assets/raccoons.mp4)
 
 [Full comparison video (MP4, 28.75 s)](https://raw.githubusercontent.com/WillWu111/H3-Causal-Upsampler/main/assets/raccoons.mp4)
+
+### Purpose
+
+Our goal is to let a lightweight refiner start working while the generator is still producing the video. The upsampler connects the two directly in H3 latent space, skipping the `decode → pixel upscale → encode` round trip.
+
+1. **Generate at low resolution** — Feed normalized latents from your existing H3-based video generator directly into the upsampler as they arrive.
+2. **Upsample and generate detail on the fly** — The model doubles the width and height of each latent frame and synthesizes fine textures using only the current frame and past context.
+3. **Finish with a lightweight refiner** — In our experiments, the more detail the upsampler generated, the less the refiner had to reconstruct. Even a very small model was often enough to complete the super-resolution step.
 
 ## Streaming modes
 
