@@ -1,8 +1,14 @@
 # H3-Causal-Upsampler
 
-We built H3-Causal-Upsampler for streaming video generators that use MiniMax H3 latents. It doubles the spatial resolution of each latent frame without looking ahead, so a downstream refiner can start working while the generator is still producing the video.
+## Purpose
 
-In our experiments, **a better upsampler let us use a smaller refiner**. When the upsampler preserved more structure and fine detail, the refiner had less to reconstruct. Even a very small refiner was often enough to produce sharp, high-resolution video.
+H3-Causal-Upsampler is a **plug-and-play generative upsampler** for **streaming video generation** with MiniMax H3 latents.
+
+1. **Generate at low resolution** — Feed normalized latents from your existing H3-based video generator directly into the upsampler as they arrive.
+2. **Upsample and generate detail on the fly** — The model doubles the width and height of each latent frame and synthesizes fine textures using only the current frame and past context.
+3. **Finish with a lightweight refiner** — In our experiments, the more detail the upsampler generated, the less the refiner had to reconstruct. Even a very small model was often enough to complete the super-resolution step.
+
+Working directly in latent space skips the `decode → pixel upscale → encode` round trip. The refiner can start while the generator is still producing the video.
 
 [![Four-way comparison of two raccoons playing guitar and trumpet](assets/raccoons.gif)](https://raw.githubusercontent.com/WillWu111/H3-Causal-Upsampler/main/assets/raccoons.mp4)
 
