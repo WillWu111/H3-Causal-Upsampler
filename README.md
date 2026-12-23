@@ -32,6 +32,16 @@ Our goal is to let a lightweight refiner start working while the generator is st
 
 Both modes cache past features across calls. Even within a chunk, each output depends only on the current and earlier latent frames.
 
+## ComfyUI
+
+1. Install this GitHub repository under `ComfyUI/custom_nodes/H3-Causal-Upsampler/`. If you already cloned it, run `git pull` inside the repository. Check that `__init__.py` is directly inside that folder.
+2. Download [model.safetensors](https://huggingface.co/yunfengWu/H3_Causal_Upsampler/resolve/main/model.safetensors) and save it as `ComfyUI/models/latent_upscale_models/H3-Causal-Upsampler/model.safetensors`. Create the subfolder if needed.
+3. Restart ComfyUI, search for **H3 Causal Upsampler (2x)**, and select the file in the node. It loads the weights directly. Skip the built-in **Load Latent Upscale Model** node.
+
+Connect the MiniMax H3 sampler's **LATENT** output to **samples**. Send the result to your refiner or H3 VAE decoder. For joint video/audio latents, the node passes audio through unchanged. Use **Separate AV Latent** before decoding the video.
+
+Choose `5` for throughput or `1` for lower peak memory. The node processes one clip per run and resets its temporal cache between runs.
+
 ## Download from Hugging Face
 
 Download the model configuration and weights together with the [Hugging Face CLI](https://huggingface.co/docs/huggingface_hub/guides/cli).
