@@ -1,10 +1,24 @@
-# H3-Causal-Upsampler
+<h1 align="center">H3-Causal-Upsampler</h1>
 
-H3-Causal-Upsampler is a **plug-and-play generative upsampler** for streaming video models that use MiniMax H3 latents. It doubles the spatial resolution of each incoming latent frame and adds fine detail, leaving less work for the downstream refiner.
+<p align="center">
+  <a href="https://huggingface.co/yunfengWu/H3_Causal_Upsampler"><strong>Hugging Face</strong></a> &nbsp;·&nbsp;
+  <a href="https://www.modelscope.cn/models/WillWu111/H3_Causal_Upsampler"><strong>ModelScope</strong></a> &nbsp;·&nbsp;
+  <a href="https://raw.githubusercontent.com/WillWu111/H3-Causal-Upsampler/main/assets/raccoons.mp4"><strong>Full video ↗</strong></a>
+</p>
 
-[![Four-way comparison of two raccoons playing guitar and trumpet](assets/raccoons.gif)](https://raw.githubusercontent.com/WillWu111/H3-Causal-Upsampler/main/assets/raccoons.mp4)
+A **plug-and-play generative upsampler** for streaming MiniMax H3 video. It doubles the width and height of each incoming latent frame and adds fine detail, leaving less work for the refiner.
 
-[Full comparison video (MP4, 28.75 s)](https://raw.githubusercontent.com/WillWu111/H3-Causal-Upsampler/main/assets/raccoons.mp4)
+<p align="center">
+  <a href="https://raw.githubusercontent.com/WillWu111/H3-Causal-Upsampler/main/assets/raccoons.mp4"><img src="assets/raccoons.gif" width="660" alt="Two raccoon clips comparing LBH, H3-Causal-Upsampler, bicubic interpolation and LTX"></a>
+</p>
+
+### Detail comparisons
+
+Compare the fur and whiskers across four methods. **Ours is at the top right.** Click to enlarge.
+
+| Guitar · 4× | Trumpet · 2× |
+| :---: | :---: |
+| [![Four upsamplers compared on the guitarist’s eyes and fur](assets/guitar-face.png)](https://raw.githubusercontent.com/WillWu111/H3-Causal-Upsampler/main/assets/guitar-face.png) | [![Four upsamplers compared on the trumpeter’s face and whiskers](assets/face.png)](https://raw.githubusercontent.com/WillWu111/H3-Causal-Upsampler/main/assets/face.png) |
 
 ### Purpose
 
@@ -25,10 +39,12 @@ Both modes cache past features across calls. Even within a chunk, each output de
 
 We benchmarked the guitar clip at **672×384 → 1344×768** on one Ascend 910B3 with BF16 autocast. Both streaming modes produced identical output latents on this clip.
 
-| Upsampler | Inference mode | Video FPS | Peak device memory |
-| --- | --- | ---: | ---: |
-| LBH 3D | Full clip | 287.1 | 4.21 GiB |
-| H3-Causal-Upsampler | 1 latent frame per call | 130.6 | **1.37 GiB** |
-| H3-Causal-Upsampler | Up to 5 latent frames per call | **306.4** | 1.52 GiB |
+| Upsampler | Video FPS | Peak memory |
+| --- | ---: | ---: |
+| LBH 3D · full clip | 287.1 | 4.21 GiB |
+| Ours · 1 latent frame | 130.6 | **1.37 GiB** |
+| Ours · up to 5 latent frames | **306.4** | 1.52 GiB |
 
-We divide 345 video frames (102 latent frames) by the median upsampling time over three runs after warm-up. Timing excludes VAE encoding, decoding, and file I/O. We measured peak memory with each model loaded separately, including the model, input, intermediate tensors, and output.
+We divide 345 video frames (102 latent frames) by the median upsampling time over three runs after warm-up. Timing excludes VAE encoding, decoding, and file I/O. Peak device memory includes the model, input, intermediate tensors, and output, measured with each model loaded separately.
+
+*The demo and measurements use an earlier checkpoint of the same architecture.*
