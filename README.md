@@ -34,6 +34,8 @@ Both modes cache past features across calls. Even within a chunk, each output de
 
 ## ComfyUI
 
+Save the [H3 text-to-video workflow (JSON)](https://raw.githubusercontent.com/WillWu111/H3-Causal-Upsampler/main/example_workflows/H3-Causal-Upsampler-2x.json) and drag it onto the canvas after setup (672×384 → 1344×768, original audio).
+
 1. Install this GitHub repository under `ComfyUI/custom_nodes/H3-Causal-Upsampler/`. If you already cloned it, run `git pull` inside the repository. Check that `__init__.py` is directly inside that folder.
 2. Download [model.safetensors](https://huggingface.co/yunfengWu/H3_Causal_Upsampler/resolve/main/model.safetensors) and save it as `ComfyUI/models/latent_upscale_models/H3-Causal-Upsampler/model.safetensors`. Create the subfolder if needed.
 3. Restart ComfyUI, search for **H3 Causal Upsampler (2x)**, and select the file in the node. It loads the weights directly. Skip the built-in **Load Latent Upscale Model** node.
