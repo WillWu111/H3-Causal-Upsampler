@@ -32,6 +32,28 @@ Our goal is to let a lightweight refiner start working while the generator is st
 
 Both modes cache past features across calls. Even within a chunk, each output depends only on the current and earlier latent frames.
 
+### Stream RGB with Diffusers
+
+[`stream_decode`](h3_causal/stream.py) pairs the upsampler with a MiniMax H3 video VAE. It yields **17 RGB frames after the first 7 latents**, then 17 more for every 5 new latents. Exhaust the iterator to receive the final 5 frames. The VAE can see the entire seven-latent window.
+
+<details>
+<summary>Python example</summary>
+
+Use your pipeline’s Diffusers `AutoencoderKLMiniMaxH3` as `vae`. Pass normalized low-resolution video latents as a `[B, 24, T, H, W]` tensor or a live iterable of consecutive blocks. Send each latent once. A clip must contain `7 + 5*n` latents for `n ≥ 0`. For example, 12 latents yield batches of 17, 17 and 5 frames.
+
+```python
+from h3_causal import load_model, stream_decode
+
+model = load_model("h3-2x/model.safetensors", device=vae.device)
+for rgb in stream_decode(model, vae, latents, chunk_size=5, tile_fix=True):
+    # Send each batch to your writer or preview as soon as it arrives.
+    print(rgb.shape)  # [B, 3, frames, height, width], float32 RGB in [0, 1]
+```
+
+Use your pipeline’s usual autocast settings. Set `chunk_size=1` for frame-by-frame upsampling. The VAE window stays the same. The optional `tile_fix` applies the spatial seam fix described below. The ComfyUI workflow still returns a complete clip.
+
+</details>
+
 ## ComfyUI
 
 Save the [H3 text-to-video workflow (JSON)](https://raw.githubusercontent.com/WillWu111/H3-Causal-Upsampler/main/example_workflows/H3-Causal-Upsampler-2x.json) and drag it onto the canvas after setup (672×384 → 1344×768, original audio).

@@ -6,8 +6,9 @@ from pathlib import Path
 import torch
 
 from .model import CausalVideoLatentResizer, StreamState
+from .stream import stream_decode
 
-__all__ = ["CausalVideoLatentResizer", "StreamState", "load_model"]
+__all__ = ["CausalVideoLatentResizer", "StreamState", "load_model", "stream_decode"]
 
 
 def load_model(checkpoint, device="cpu"):
